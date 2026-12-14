@@ -167,7 +167,6 @@ html{scroll-behavior:smooth} section[id]{scroll-margin-top:72px}
           <div class="flex justify-between items-baseline pt-4 mt-2 border-t border-ink"><span class="label">Total estimado</span><span id="okTotal" class="font-serif text-3xl"></span></div>
           <p id="okMail" class="text-xs text-taupe mt-4"></p>
           <p class="text-xs text-taupe mt-1">Los valores son orientativos y pueden variar según largo y técnica.</p>
-          <a id="okLink" target="_blank" rel="noopener" class="block text-center mt-5 bg-[#25D366] text-white label py-3">Confirmar por WhatsApp</a>
         </div>
       </div>
     </form>
@@ -293,12 +292,6 @@ document.getElementById('form').addEventListener('submit', async e => {
     servicios.map(s => `<li class="py-2 flex justify-between"><span>${s}</span><span>desde ${money(PRECIOS[s])}</span></li>`).join('');
   document.getElementById('okTotal').textContent = 'desde ' + money(total);
 
-  // Enlace WhatsApp
-  const lines = ['Hola NENA! Quiero solicitar un turno.', '', 'Servicios: ' + servicios.join(', '),
-    `Día y hora: ${fmt(d1.value)} ${slot} hs`, 'Total estimado: desde ' + money(total), 'Nombre: ' + nombre, 'Teléfono: ' + tel, 'Email: ' + email];
-  if (notas) lines.push('Notas: ' + notas);
-  if (primera) lines.push('Es mi primera vez en NENA.');
-  document.getElementById('okLink').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
   document.getElementById('ok').classList.remove('hidden');
   document.getElementById('ok').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
@@ -320,7 +313,7 @@ document.getElementById('form').addEventListener('submit', async e => {
     if (!r.ok || j.success === 'false') throw 0;
     mail.textContent = 'Te enviamos la confirmación a ' + email + '.';
   } catch (_) {
-    mail.textContent = 'No pudimos enviar el email. Confirmá tu turno por WhatsApp con el botón de abajo.';
+    mail.textContent = 'No pudimos enviar el email de confirmación. Te vamos a contactar para confirmar tu turno.';
   }
 });
 </script>
