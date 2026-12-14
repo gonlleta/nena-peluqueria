@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NENA · Peluquería & Estética · Campana</title>
+<meta name="description" content="Peluquería integral, maquillaje, manos y pies, cejas y pestañas en Campana, Buenos Aires.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { cream:'#F7F5F0', sand:'#EBE5DC', coal:'#1C1B19', ink:'#1A1A1A', taupe:'#8C8275', line:'#E0D9CE', gold:'#C9B79C' },
+  fontFamily: { serif:['"Cormorant Garamond"','serif'], sans:['Inter','sans-serif'] }
+}}}
+</script>
+<style>
+html{scroll-behavior:smooth} section[id]{scroll-margin-top:72px}
+.label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.chip{transition:all .2s}
+.chip[aria-pressed="true"]{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+.field{width:100%;background:transparent;border:0;border-bottom:1px solid #E0D9CE;padding:.6rem 0;outline:none;font-size:.95rem;color:#1A1A1A}
+.field:focus{border-color:#1A1A1A}
+.ph{background:#E0D9CE}
+</style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased">
+
+<!-- NAVBAR -->
+<header class="fixed top-0 inset-x-0 z-50 bg-cream/90 backdrop-blur border-b border-line">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-[72px] flex items-center justify-between">
+    <a href="#top" class="font-serif text-2xl tracking-[.35em] pl-[.35em]">NENA</a>
+    <nav class="hidden md:flex gap-10 label text-ink">
+      <a href="#servicios" class="hover:text-taupe transition">Servicios</a>
+      <a href="#salon" class="hover:text-taupe transition">Salón</a>
+      <a href="#turnos" class="hover:text-taupe transition">Turnos</a>
+      <a href="#contacto" class="hover:text-taupe transition">Contacto</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#turnos" class="bg-ink text-white label px-6 py-3 hover:bg-coal transition">Turnos</a>
+      <button id="menuBtn" class="md:hidden p-2" aria-label="Menú">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h16M3 15h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="hidden md:hidden border-t border-line bg-cream px-5 py-4 flex-col gap-4 label">
+    <a href="#servicios">Servicios</a><a href="#salon">Salón</a><a href="#turnos">Turnos</a><a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="pt-[72px]">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-14 md:py-24 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+    <div>
+      <p class="label text-taupe mb-6">Peluquería &amp; Estética · Campana</p>
+      <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.05] font-medium">Tu mejor versión,<br><em class="font-normal">a tu medida.</em></h1>
+      <p class="mt-8 text-taupe leading-relaxed max-w-md">Peluquería integral y maquillaje, manos y pies, cejas y pestañas. Un espacio pensado para que te sientas como en casa.</p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#turnos" class="bg-ink text-white label px-8 py-4 hover:bg-coal transition">Agendá tu turno</a>
+        <a href="https://instagram.com/nena.peluqueria" target="_blank" rel="noopener" class="border border-ink label px-8 py-4 hover:bg-ink hover:text-white transition">Ver Instagram</a>
+      </div>
+    </div>
+    <div class="flex justify-center md:justify-end">
+      <div class="w-full max-w-md aspect-[4/5] rounded-t-full overflow-hidden ph">
+        <img src="img/hero.jpg" alt="Mujer con cabello ondulado castaño claro en el salón NENA" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="py-20 md:py-28 border-t border-line">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="text-center max-w-xl mx-auto mb-14">
+      <p class="label text-taupe mb-4">Servicios</p>
+      <h2 class="font-serif text-4xl md:text-5xl">Todo en un mismo lugar</h2>
+      <p class="mt-5 text-taupe">Cuidamos cada detalle, de la cabeza a los pies.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <article class="bg-[#FBFAF7] border border-line">
+        <div class="aspect-[4/3] overflow-hidden ph"><img src="img/peluqueria.jpg" alt="Peluquería" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-700"></div>
+        <div class="p-7"><h3 class="font-serif text-3xl mb-3">Peluquería</h3><p class="text-taupe text-sm leading-relaxed">Color, balayage, cortes, brushing y tratamientos para un cabello sano y luminoso.</p></div>
+      </article>
+      <article class="bg-[#FBFAF7] border border-line">
+        <div class="aspect-[4/3] overflow-hidden ph"><img src="img/manos.jpg" alt="Manicura nude" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-700"></div>
+        <div class="p-7"><h3 class="font-serif text-3xl mb-3">Manos &amp; Pies</h3><p class="text-taupe text-sm leading-relaxed">Manicuría y pedicuría, esmaltado semipermanente y nail art.</p></div>
+      </article>
+      <article class="bg-[#FBFAF7] border border-line sm:col-span-2 lg:col-span-1 sm:max-w-none">
+        <div class="aspect-[4/3] overflow-hidden ph"><img src="img/cejas.jpg" alt="Cejas y pestañas" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-700"></div>
+        <div class="p-7"><h3 class="font-serif text-3xl mb-3">Cejas &amp; Pestañas</h3><p class="text-taupe text-sm leading-relaxed">Lash lifting, diseño y perfilado de cejas para realzar tu mirada.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SALON -->
+<section id="salon" class="bg-coal text-[#EDE8DF] py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+    <div class="aspect-[4/3] overflow-hidden bg-[#2a2926]"><img src="img/salon.jpg" alt="Interior del salón NENA" loading="lazy" class="w-full h-full object-cover"></div>
+    <div>
+      <p class="label text-gold mb-5">Nuestro salón</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-white mb-7">Somos NENA</h2>
+      <p class="text-[#B9B1A4] leading-relaxed mb-4">Un equipo apasionado por la belleza y el bienestar. Combinamos técnica, calidez y tendencias para que cada visita sea una experiencia.</p>
+      <p class="text-[#B9B1A4] leading-relaxed">Nos eligen cientos de clientas en Campana por la atención personalizada y los resultados que se ven.</p>
+      <hr class="my-9 border-white/15">
+      <div class="flex gap-14">
+        <div><p class="font-serif text-5xl text-white">10,8 mil</p><p class="label text-taupe mt-2">Seguidores</p></div>
+        <div><p class="font-serif text-5xl text-white">1.100</p><p class="label text-taupe mt-2">Publicaciones</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TURNOS -->
+<section id="turnos" class="bg-sand py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <p class="label text-taupe mb-4">Reserva online</p>
+      <h2 class="font-serif text-4xl md:text-5xl">Pedí tu turno</h2>
+      <p class="mt-5 text-taupe">Completá el cuestionario y registramos tu solicitud para confirmarlo.</p>
+    </div>
+    <form id="form" class="bg-white max-w-[680px] mx-auto p-7 sm:p-12 space-y-10" novalidate>
+      <div>
+        <h3 class="font-serif text-2xl mb-5"><span class="text-taupe mr-3">1</span>¿Qué servicio querés?</h3>
+        <div id="chips" class="flex flex-wrap gap-3">
+          <button type="button" aria-pressed="false" class="chip border border-line px-4 py-2.5 text-sm hover:border-ink">Corte</button>
+          <button type="button" aria-pressed="false" class="chip border border-line px-4 py-2.5 text-sm hover:border-ink">Color / Balayage</button>
+          <button type="button" aria-pressed="false" class="chip border border-line px-4 py-2.5 text-sm hover:border-ink">Brushing / Peinado</button>
+          <button type="button" aria-pressed="false" class="chip border border-line px-4 py-2.5 text-sm hover:border-ink">Tratamiento capilar</button>
+          <button type="button" aria-pressed="false" class="chip border border-line px-4 py-2.5 text-sm hover:border-ink">Maquillaje</button>
+          <button type="button" aria-pressed="false" class="chip border border-line px-4 py-2.5 text-sm hover:border-ink">Manos</button>
+          <button type="button" aria-pressed="false" class="chip border border-line px-4 py-2.5 text-sm hover:border-ink">Pies</button>
+          <button type="button" aria-pressed="false" class="chip border border-line px-4 py-2.5 text-sm hover:border-ink">Cejas</button>
+          <button type="button" aria-pressed="false" class="chip border border-line px-4 py-2.5 text-sm hover:border-ink">Lash lifting / Pestañas</button>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-serif text-2xl mb-5"><span class="text-taupe mr-3">2</span>¿Cuándo te viene bien?</h3>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <label class="block"><span class="label text-taupe">Día preferido</span><input id="d1" type="date" class="field mt-1"></label>
+          <label class="block"><span class="label text-taupe">Día alternativo (opcional)</span><input id="d2" type="date" class="field mt-1"></label>
+        </div>
+        <p id="dateHelp" class="text-xs text-taupe mt-4">Elegí el día para ver los horarios disponibles (lunes a sábado).</p>
+      </div>
+      <div>
+        <h3 class="font-serif text-2xl mb-5"><span class="text-taupe mr-3">3</span>Tus datos</h3>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <label class="block"><span class="label text-taupe">Nombre y apellido</span><input id="nombre" type="text" class="field mt-1" required></label>
+          <label class="block"><span class="label text-taupe">Teléfono</span><input id="tel" type="tel" class="field mt-1" required></label>
+        </div>
+        <label class="block mt-6"><span class="label text-taupe">¿Algo que debamos saber? (opcional)</span>
+          <textarea id="notas" rows="3" placeholder="Largo actual, color que te gustaría, fotos de referencia..." class="field mt-1 resize-none placeholder:text-taupe/60"></textarea></label>
+        <label class="flex items-center gap-3 mt-6 cursor-pointer"><input id="primera" type="checkbox" class="w-4 h-4 accent-ink"><span class="label text-ink">Es mi primera vez en NENA</span></label>
+      </div>
+      <div>
+        <p id="error" class="text-sm text-red-700 mb-3 hidden"></p>
+        <button type="submit" class="w-full bg-ink text-white label py-4 hover:bg-coal transition">Solicitar turno</button>
+        <p class="text-xs text-taupe text-center mt-4">Te respondemos para confirmar día y horario.</p>
+        <p id="ok" class="hidden text-sm text-center mt-4 text-ink">¡Gracias! Abrimos WhatsApp con tu solicitud. Si no se abrió, <a id="okLink" class="underline" target="_blank" rel="noopener">tocá acá</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="text-center max-w-xl mx-auto mb-14">
+      <p class="label text-taupe mb-4">Contacto</p>
+      <h2 class="font-serif text-4xl md:text-5xl">¿Tenés alguna duda?</h2>
+      <p class="mt-5 text-taupe">Consultanos por precios, servicios o lo que necesites. ¡Te respondemos a la brevedad!</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div class="space-y-8">
+        <div><p class="label text-taupe mb-2">WhatsApp</p><p class="font-serif text-3xl">+54 9 3489 538699</p></div>
+        <div><p class="label text-taupe mb-2">Dirección</p><p class="font-serif text-3xl">Av. Varela 349, Campana</p></div>
+        <div><p class="label text-taupe mb-2">Instagram</p><p class="font-serif text-3xl">@nena.peluqueria</p></div>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="https://wa.me/5493489538699" target="_blank" rel="noopener" class="bg-ink text-white label px-8 py-4 hover:bg-coal transition">WhatsApp</a>
+          <a href="https://instagram.com/nena.peluqueria" target="_blank" rel="noopener" class="border border-ink label px-8 py-4 hover:bg-ink hover:text-white transition">Instagram</a>
+        </div>
+      </div>
+      <div class="border border-line h-[380px] md:h-[440px]">
+        <iframe title="Mapa NENA" class="w-full h-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Av.+Int.+Jorge+Rub%C3%A9n+Varela+349,+Campana,+Provincia+de+Buenos+Aires,+Argentina&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-line py-8 text-center">
+  <p class="font-serif text-xl tracking-[.35em] pl-[.35em]">NENA</p>
+  <p class="label text-taupe mt-3">© <span id="yr"></span> · Campana, Buenos Aires</p>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/5493489538699" target="_blank" rel="noopener" aria-label="WhatsApp"
+   class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-105 transition">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.700-.8-2.800-1.500-3.900-3.400-.3-.5.3-.5.8-1.500.1-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500 1.900.8 2.600.9 3.600.7.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-2.900-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg>
+</a>
+
+<script>
+const WA = '5493489538699';
+document.getElementById('yr').textContent = new Date().getFullYear();
+const mb = document.getElementById('menuBtn'), mn = document.getElementById('mobileNav');
+mb.onclick = () => { mn.classList.toggle('hidden'); mn.classList.toggle('flex'); };
+mn.querySelectorAll('a').forEach(a => a.onclick = () => { mn.classList.add('hidden'); mn.classList.remove('flex'); });
+
+document.querySelectorAll('#chips .chip').forEach(c => c.onclick = () =>
+  c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));
+
+const d1 = document.getElementById('d1'), d2 = document.getElementById('d2'), help = document.getElementById('dateHelp');
+const today = new Date().toISOString().split('T')[0];
+d1.min = d2.min = today;
+const fmt = v => v ? v.split('-').reverse().join('/') : '';
+function checkDay(el){
+  if (el.value && new Date(el.value + 'T12:00').getDay() === 0){
+    el.value = ''; help.textContent = 'Atendemos de lunes a sábado. Elegí otro día, por favor.';
+    help.classList.add('text-red-700');
+  } else { help.textContent = 'Elegí el día para ver los horarios disponibles (lunes a sábado).'; help.classList.remove('text-red-700'); }
+}
+d1.onchange = () => checkDay(d1); d2.onchange = () => checkDay(d2);
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = document.getElementById('error');
+  const servicios = [...document.querySelectorAll('#chips .chip[aria-pressed="true"]')].map(c => c.textContent.trim());
+  const nombre = document.getElementById('nombre').value.trim(), tel = document.getElementById('tel').value.trim();
+  let msg = '';
+  if (!servicios.length) msg = 'Elegí al menos un servicio.';
+  else if (!d1.value) msg = 'Elegí tu día preferido.';
+  else if (!nombre || !tel) msg = 'Completá tu nombre y teléfono.';
+  err.textContent = msg; err.classList.toggle('hidden', !msg);
+  if (msg) return;
+  const notas = document.getElementById('notas').value.trim();
+  const lines = ['Hola NENA! Quiero solicitar un turno.', '',
+    'Servicios: ' + servicios.join(', '),
+    'Día preferido: ' + fmt(d1.value)];
+  if (d2.value) lines.push('Día alternativo: ' + fmt(d2.value));
+  lines.push('Nombre: ' + nombre, 'Teléfono: ' + tel);
+  if (notas) lines.push('Notas: ' + notas);
+  if (document.getElementById('primera').checked) lines.push('Es mi primera vez en NENA.');
+  const url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
+  document.getElementById('okLink').href = url;
+  document.getElementById('ok').classList.remove('hidden');
+  window.open(url, '_blank');
+});
+</script>
+</body>
+</html>
