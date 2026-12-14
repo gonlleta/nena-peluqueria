@@ -138,10 +138,7 @@ html{scroll-behavior:smooth} section[id]{scroll-margin-top:72px}
       </div>
       <div>
         <h3 class="font-serif text-2xl mb-5"><span class="text-taupe mr-3">2</span>¿Cuándo te viene bien?</h3>
-        <div class="grid sm:grid-cols-2 gap-6">
-          <label class="block"><span class="label text-taupe">Día preferido</span><input id="d1" type="date" class="field mt-1"></label>
-          <label class="block"><span class="label text-taupe">Día alternativo (opcional)</span><input id="d2" type="date" class="field mt-1"></label>
-        </div>
+        <label class="block"><span class="label text-taupe">Día preferido</span><input id="d1" type="date" class="field mt-1"></label>
         <p id="dateHelp" class="text-xs text-taupe mt-4">Elegí el día para ver los horarios disponibles (lunes a sábado).</p>
       </div>
       <div>
@@ -212,9 +209,9 @@ mn.querySelectorAll('a').forEach(a => a.onclick = () => { mn.classList.add('hidd
 document.querySelectorAll('#chips .chip').forEach(c => c.onclick = () =>
   c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));
 
-const d1 = document.getElementById('d1'), d2 = document.getElementById('d2'), help = document.getElementById('dateHelp');
+const d1 = document.getElementById('d1'), help = document.getElementById('dateHelp');
 const today = new Date().toISOString().split('T')[0];
-d1.min = d2.min = today;
+d1.min = today;
 const fmt = v => v ? v.split('-').reverse().join('/') : '';
 function checkDay(el){
   if (el.value && new Date(el.value + 'T12:00').getDay() === 0){
@@ -222,7 +219,7 @@ function checkDay(el){
     help.classList.add('text-red-700');
   } else { help.textContent = 'Elegí el día para ver los horarios disponibles (lunes a sábado).'; help.classList.remove('text-red-700'); }
 }
-d1.onchange = () => checkDay(d1); d2.onchange = () => checkDay(d2);
+d1.onchange = () => checkDay(d1);
 
 document.getElementById('form').addEventListener('submit', e => {
   e.preventDefault();
@@ -239,7 +236,6 @@ document.getElementById('form').addEventListener('submit', e => {
   const lines = ['Hola NENA! Quiero solicitar un turno.', '',
     'Servicios: ' + servicios.join(', '),
     'Día preferido: ' + fmt(d1.value)];
-  if (d2.value) lines.push('Día alternativo: ' + fmt(d2.value));
   lines.push('Nombre: ' + nombre, 'Teléfono: ' + tel);
   if (notas) lines.push('Notas: ' + notas);
   if (document.getElementById('primera').checked) lines.push('Es mi primera vez en NENA.');
