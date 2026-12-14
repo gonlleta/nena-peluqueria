@@ -140,6 +140,10 @@ html{scroll-behavior:smooth} section[id]{scroll-margin-top:72px}
         <h3 class="font-serif text-2xl mb-5"><span class="text-taupe mr-3">2</span>¿Cuándo te viene bien?</h3>
         <label class="block"><span class="label text-taupe">Día preferido</span><input id="d1" type="date" class="field mt-1"></label>
         <p id="dateHelp" class="text-xs text-taupe mt-4">Elegí el día para ver los horarios disponibles (lunes a sábado).</p>
+        <div id="slots" class="hidden mt-6">
+          <p class="label text-taupe mb-3">Horarios disponibles</p>
+          <div id="slotList" class="flex flex-wrap gap-2"></div>
+        </div>
       </div>
       <div>
         <h3 class="font-serif text-2xl mb-5"><span class="text-taupe mr-3">3</span>Tus datos</h3>
@@ -147,6 +151,7 @@ html{scroll-behavior:smooth} section[id]{scroll-margin-top:72px}
           <label class="block"><span class="label text-taupe">Nombre y apellido</span><input id="nombre" type="text" class="field mt-1" required></label>
           <label class="block"><span class="label text-taupe">Teléfono</span><input id="tel" type="tel" class="field mt-1" required></label>
         </div>
+        <label class="block mt-6"><span class="label text-taupe">Email (te enviamos la confirmación)</span><input id="email" type="email" class="field mt-1" required></label>
         <label class="block mt-6"><span class="label text-taupe">¿Algo que debamos saber? (opcional)</span>
           <textarea id="notas" rows="3" placeholder="Largo actual, color que te gustaría, fotos de referencia..." class="field mt-1 resize-none placeholder:text-taupe/60"></textarea></label>
         <label class="flex items-center gap-3 mt-6 cursor-pointer"><input id="primera" type="checkbox" class="w-4 h-4 accent-ink"><span class="label text-ink">Es mi primera vez en NENA</span></label>
@@ -155,7 +160,15 @@ html{scroll-behavior:smooth} section[id]{scroll-margin-top:72px}
         <p id="error" class="text-sm text-red-700 mb-3 hidden"></p>
         <button type="submit" class="w-full bg-ink text-white label py-4 hover:bg-coal transition">Solicitar turno</button>
         <p class="text-xs text-taupe text-center mt-4">Te respondemos para confirmar día y horario.</p>
-        <p id="ok" class="hidden text-sm text-center mt-4 text-ink">¡Gracias! Abrimos WhatsApp con tu solicitud. Si no se abrió, <a id="okLink" class="underline" target="_blank" rel="noopener">tocá acá</a>.</p>
+        <div id="ok" class="hidden mt-8 border border-line bg-cream p-6">
+          <p class="label text-taupe mb-2">Solicitud registrada</p>
+          <h4 class="font-serif text-2xl mb-4">¡Gracias, <span id="okName"></span>!</h4>
+          <ul id="okItems" class="text-sm divide-y divide-line"></ul>
+          <div class="flex justify-between items-baseline pt-4 mt-2 border-t border-ink"><span class="label">Total estimado</span><span id="okTotal" class="font-serif text-3xl"></span></div>
+          <p id="okMail" class="text-xs text-taupe mt-4"></p>
+          <p class="text-xs text-taupe mt-1">Los valores son orientativos y pueden variar según largo y técnica.</p>
+          <a id="okLink" target="_blank" rel="noopener" class="block text-center mt-5 bg-[#25D366] text-white label py-3">Confirmar por WhatsApp</a>
+        </div>
       </div>
     </form>
   </div>
@@ -219,30 +232,96 @@ function checkDay(el){
     help.classList.add('text-red-700');
   } else { help.textContent = 'Elegí el día para ver los horarios disponibles (lunes a sábado).'; help.classList.remove('text-red-700'); }
 }
-d1.onchange = () => checkDay(d1);
+/* ===== CONFIG ===== */
+// Email del salón que recibe las solicitudes (FormSubmit pedirá activarlo la primera vez)
+const SALON_EMAIL = 'TU_EMAIL@gmail.com';
+// Precios "desde" en pesos argentinos (editables)
+const PRECIOS = {
+  'Corte': 15000, 'Color / Balayage': 65000, 'Brushing / Peinado': 12000, 'Tratamiento capilar': 25000,
+  'Maquillaje': 30000, 'Manos': 12000, 'Pies': 14000, 'Cejas': 9000, 'Lash lifting / Pestañas': 28000
+};
+// Horarios: [apertura, último turno] por día (0=domingo)
+const HORARIOS = { 1:[9,18], 2:[9,18], 3:[9,18], 4:[9,18], 5:[9,18], 6:[9,13] };
+const money = n => '$' + n.toLocaleString('es-AR');
+let slot = '';
 
-document.getElementById('form').addEventListener('submit', e => {
+function renderSlots(){
+  const box = document.getElementById('slots'), list = document.getElementById('slotList');
+  slot = ''; list.innerHTML = '';
+  if (!d1.value) { box.classList.add('hidden'); return; }
+  const dt = new Date(d1.value + 'T12:00'), h = HORARIOS[dt.getDay()];
+  if (!h) { box.classList.add('hidden'); return; }
+  const now = new Date(), isToday = d1.value === today;
+  for (let hr = h[0]; hr <= h[1]; hr++) {
+    if (isToday && hr <= now.getHours()) continue;
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = String(hr).padStart(2, '0') + ':00';
+    b.setAttribute('aria-pressed', 'false');
+    b.className = 'chip border border-line px-4 py-2 text-sm hover:border-ink';
+    b.onclick = () => { list.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); slot = b.textContent; };
+    list.appendChild(b);
+  }
+  if (!list.children.length) list.innerHTML = '<p class="text-sm text-taupe">No quedan horarios para hoy. Elegí otro día.</p>';
+  box.classList.remove('hidden');
+}
+d1.onchange = () => { checkDay(d1); renderSlots(); };
+
+document.getElementById('form').addEventListener('submit', async e => {
   e.preventDefault();
   const err = document.getElementById('error');
   const servicios = [...document.querySelectorAll('#chips .chip[aria-pressed="true"]')].map(c => c.textContent.trim());
   const nombre = document.getElementById('nombre').value.trim(), tel = document.getElementById('tel').value.trim();
+  const email = document.getElementById('email').value.trim();
   let msg = '';
   if (!servicios.length) msg = 'Elegí al menos un servicio.';
   else if (!d1.value) msg = 'Elegí tu día preferido.';
+  else if (!slot) msg = 'Elegí un horario.';
   else if (!nombre || !tel) msg = 'Completá tu nombre y teléfono.';
+  else if (!/^\S+@\S+\.\S+$/.test(email)) msg = 'Ingresá un email válido.';
   err.textContent = msg; err.classList.toggle('hidden', !msg);
   if (msg) return;
+
   const notas = document.getElementById('notas').value.trim();
-  const lines = ['Hola NENA! Quiero solicitar un turno.', '',
-    'Servicios: ' + servicios.join(', '),
-    'Día preferido: ' + fmt(d1.value)];
-  lines.push('Nombre: ' + nombre, 'Teléfono: ' + tel);
+  const primera = document.getElementById('primera').checked;
+  const total = servicios.reduce((s, x) => s + (PRECIOS[x] || 0), 0);
+  const resumen = servicios.map(s => `${s}: ${money(PRECIOS[s])}`).join('\n');
+
+  // Pantalla de confirmación con costo
+  document.getElementById('okName').textContent = nombre.split(' ')[0];
+  document.getElementById('okItems').innerHTML =
+    `<li class="py-2 flex justify-between"><span>Día y horario</span><span>${fmt(d1.value)} · ${slot} hs</span></li>` +
+    servicios.map(s => `<li class="py-2 flex justify-between"><span>${s}</span><span>desde ${money(PRECIOS[s])}</span></li>`).join('');
+  document.getElementById('okTotal').textContent = 'desde ' + money(total);
+
+  // Enlace WhatsApp
+  const lines = ['Hola NENA! Quiero solicitar un turno.', '', 'Servicios: ' + servicios.join(', '),
+    `Día y hora: ${fmt(d1.value)} ${slot} hs`, 'Total estimado: desde ' + money(total), 'Nombre: ' + nombre, 'Teléfono: ' + tel, 'Email: ' + email];
   if (notas) lines.push('Notas: ' + notas);
-  if (document.getElementById('primera').checked) lines.push('Es mi primera vez en NENA.');
-  const url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
-  document.getElementById('okLink').href = url;
+  if (primera) lines.push('Es mi primera vez en NENA.');
+  document.getElementById('okLink').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
   document.getElementById('ok').classList.remove('hidden');
-  window.open(url, '_blank');
+  document.getElementById('ok').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  // Email de confirmación (salón + copia a la clienta)
+  const mail = document.getElementById('okMail');
+  mail.textContent = 'Enviando confirmación por email…';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + SALON_EMAIL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `Nueva solicitud de turno NENA - ${nombre}`, _template: 'table', _captcha: 'false',
+        _cc: email, _replyto: email,
+        Nombre: nombre, Teléfono: tel, Email: email, Día: fmt(d1.value), Horario: slot + ' hs',
+        Servicios: resumen, 'Total estimado': 'desde ' + money(total),
+        'Primera vez': primera ? 'Sí' : 'No', Notas: notas || '-'
+      })
+    });
+    const j = await r.json();
+    if (!r.ok || j.success === 'false') throw 0;
+    mail.textContent = 'Te enviamos la confirmación a ' + email + '.';
+  } catch (_) {
+    mail.textContent = 'No pudimos enviar el email. Confirmá tu turno por WhatsApp con el botón de abajo.';
+  }
 });
 </script>
 </body>
